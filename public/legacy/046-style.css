@@ -93,8 +93,8 @@ body.km .pfbook .tg span{background:none}
 .pf-rc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;flex-wrap:wrap}
 
 /* ── Pathfinder v2 (Welcome, Questions, Result) ────────────────────────── */
-.pfw-wrap{max-width:100%;margin:0 auto;padding:0}
-.pfw-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding:8px 0 28px}
+.pfw-wrap{max-width:100%;margin:0 auto;padding:0;min-height:calc(100vh - 140px);display:flex;flex-direction:column;justify-content:space-between}
+.pfw-hero{flex:1;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding:8px 0 28px}
 @media(max-width:860px){.pfw-hero{grid-template-columns:1fr;gap:28px}}
 .pfw-badge{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:#F1F5F9;border:1px solid #E2E8F0;color:#1D4ED8;font-size:12px;font-weight:600;margin-bottom:16px}
 .pfw-h1{font-size:clamp(30px,4vw,42px);font-weight:700;line-height:1.2;color:#0F294A;margin:0 0 14px;letter-spacing:-.02em}
