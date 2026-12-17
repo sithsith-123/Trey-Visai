@@ -1,0 +1,1 @@
+const TVLOGO = __TV.TVLOGO;;

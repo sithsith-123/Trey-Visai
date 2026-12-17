@@ -1,0 +1,1 @@
+const TVGRAD = __TV.TVGRAD;;

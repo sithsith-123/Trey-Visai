@@ -1,0 +1,7 @@
+
+.tvimg.haslogo:not(.hasphoto){background:linear-gradient(180deg,#F4F7FC,#E6ECF7)!important}
+.tvimg.haslogo>span:first-child{display:none}
+.tvimg:not(.hasphoto) img.tvulogo{inset:0;margin:auto;width:auto;height:78%;max-width:80%;background:none;box-shadow:none;padding:0;border-radius:0;filter:drop-shadow(0 6px 12px rgba(15,45,92,.18))}
+.tvimg.hasphoto img.tvulogo{inset:auto auto 12px 14px;width:64px;height:64px}
+.tvimg.hasphoto img.tvulogo.big{width:96px;height:96px}
+.tvimg:not(.hasphoto) .tvtype{background:#0F2D5C;color:#fff}

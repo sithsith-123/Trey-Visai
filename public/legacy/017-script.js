@@ -1,0 +1,1 @@
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tvLang"))setTimeout(()=>{if(typeof V!=="undefined"&&(V==="iv"||V==="ivres"))render()},80)});

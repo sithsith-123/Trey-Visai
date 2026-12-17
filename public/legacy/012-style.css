@@ -1,0 +1,6 @@
+:root{--sans:"Plus Jakarta Sans","Kantumruy Pro",system-ui,-apple-system,sans-serif;--serif:var(--sans)!important}
+body,body *{font-family:var(--sans)}
+body.km,body.km *{font-family:var(--sans)!important;line-height:1.7}
+body.km h1,body.km h2,body.km h3,body.km h4,body.km h5,body.km h6,body.km b,body.km strong,body.km th,body.km button,body.km .btn{font-family:var(--sans)!important;line-height:1.7}
+#tvLang{height:34px;padding:0 12px;border-radius:8px;border:1px solid #E2E8F0;background:#FFFFFF;color:#0F294A;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}
+#tvLang:hover{background:#F1F5F9;border-color:#CBD5E1}#tvLang.fx{position:fixed;top:14px;right:18px;z-index:60}

@@ -1,0 +1,29 @@
+
+:root{--tvease:cubic-bezier(.2,.8,.2,1)}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;background:#F8FAFC}
+#app nav{background:#FFFFFF!important;box-shadow:none;border-bottom:1px solid #E2E8F0;position:sticky;top:0;z-index:20}
+#app .nv{position:relative;transition:color .2s var(--tvease)}
+#app .nv:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:0;background:#0F294A;transform:scaleX(0);transition:transform .25s var(--tvease)}
+#app .nv.on:after{transform:scaleX(1)}
+.btn,.btn2,.chip,.opt{position:relative;overflow:hidden;border-radius:10px!important;transition:transform .15s var(--tvease),box-shadow .2s var(--tvease),background .2s,border-color .2s!important}
+.btn{box-shadow:none}
+.btn:hover,.btn2:hover{box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.btn:active,.btn2:active,.chip:active,.opt:active{transform:translateY(0) scale(.98)!important}
+.btn:focus-visible,.btn2:focus-visible{outline:2px solid #1D4ED8;outline-offset:2px}
+.box,.tvcard,.stat{border-radius:12px!important;transition:border-color .2s var(--tvease),box-shadow .2s var(--tvease)}
+.box{box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.tvcard:hover,.stat:hover{box-shadow:0 4px 12px -4px rgba(15,23,42,.08)}
+.tvcard:active{transform:translateY(-1px) scale(.99)}
+#app .chk{transition:transform .15s var(--tvease),background .2s,border-color .2s,box-shadow .2s!important}
+#app .chk:hover{transform:translateX(4px);border-color:#9DB3D6!important;box-shadow:0 6px 16px -10px rgba(15,45,92,.4)}
+.bar{border-radius:99px;overflow:hidden}.bar i{transition:width .5s var(--tvease);background:#1D4ED8!important}
+input,select,textarea{transition:border-color .2s,box-shadow .2s;border-radius:10px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#3B82F6!important;box-shadow:0 0 0 4px rgba(59,130,246,.15)}
+.tvripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.55);pointer-events:none;animation:tvrip .55s ease-out forwards}
+.btn2 .tvripple,.chk .tvripple,.tvcard .tvripple,.chip .tvripple{background:rgba(15,45,92,.15)}
+@keyframes tvrip{to{transform:scale(2.6);opacity:0}}
+#app.anim>*:not(nav){animation:tvin .45s var(--tvease) both}
+@keyframes tvin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#C9D3E3;border-radius:10px;border:2px solid #fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

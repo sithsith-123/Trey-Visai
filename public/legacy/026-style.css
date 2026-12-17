@@ -1,0 +1,1 @@
+@keyframes tvpick{0%{transform:scale(1)}40%{transform:scale(.97)}100%{transform:scale(1)}}#app .chk.tvpicked{background:#DCE8FA!important;border-color:#0F2D5C!important;box-shadow:0 0 0 3px rgba(15,45,92,.18);animation:tvpick .35s ease}#app .chk:active{transform:scale(.98)}

@@ -1,0 +1,1 @@
+[["Contact", [["name", "Full name"], ["email", "Email"], ["phone", "Phone"], ["sum", "Professional summary", 1]]], ["Education", [["edu", "Degree, University"], ["eduy", "Years (e.g. 2023 - 2027)"]]], ["Experience", [["exp", "Role, Company"], ["expd", "What you did", 1]]], ["Skills", [["skills", "Skills (comma separated)"]]]]

@@ -1,0 +1,7 @@
+
+.tvhero{height:auto!important;min-height:0!important;max-height:none!important;display:block!important;padding-bottom:44px!important;box-sizing:border-box}
+.tvhero h1{font-size:clamp(28px,4vw,42px)!important}
+.tvhero .tvhb{margin-top:6px;row-gap:12px}
+.tvhero .tvhb .btn,.tvhero .tvhb .btn2{white-space:nowrap}
+.tvhero .tvprog{display:block!important}
+#app nav .av{flex:0 0 auto;min-width:40px;white-space:nowrap;font-size:13px;overflow:hidden;text-overflow:clip}

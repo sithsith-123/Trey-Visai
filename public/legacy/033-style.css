@@ -1,0 +1,15 @@
+
+.tvrmimg{height:150px;position:relative;display:flex;align-items:flex-end;padding:18px;color:#fff;overflow:hidden}
+.tvrmimg:before{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.12)}
+.tvrmimg .nm{position:relative;z-index:1;font-size:21px;font-weight:800;line-height:1.2}
+.tvrmimg .cat{position:absolute;left:16px;top:14px;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.tvrmimg .num{position:absolute;right:18px;top:12px;font-size:34px;font-weight:800;opacity:.25}
+.tvrmimg .goal{position:absolute;right:14px;bottom:14px;background:#fff;color:#0F2D5C;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.tvrmb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tvrmb p{margin:0;color:#5B6576;font-size:14px;line-height:1.6}
+.tvrmst{display:flex;flex-wrap:wrap;gap:6px}
+.tvrmpg{margin-top:auto}.tvrmpg .tr{height:7px;border-radius:99px;background:#EEF1F6;overflow:hidden}.tvrmpg .tr i{display:block;height:100%;border-radius:99px}
+.tvrmpg span{display:flex;justify-content:space-between;font-size:13px;color:#5B6576;margin-bottom:6px}
+.tvchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tvchip{padding:8px 16px;border-radius:99px;border:1px solid #E7EBF2;background:#fff;cursor:pointer;font-weight:600;font-size:14px;transition:background .2s,color .2s,border-color .2s}
+.tvchip:hover{border-color:#9DB3D6}.tvchip.on{background:#0F2D5C;color:#fff;border-color:#0F2D5C}

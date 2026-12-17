@@ -1,0 +1,310 @@
+.book-scene {
+  perspective: 1800px;
+  perspective-origin: 50% 48%;
+  position: relative;
+  width: 340px;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-shadow {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  width: 250px;
+  height: 46px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(18, 60, 124, 0.36) 0%, rgba(18, 60, 124, 0.15) 50%, transparent 75%);
+  border-radius: 50%;
+  filter: blur(10px);
+  animation: book-shadow-pulse 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  pointer-events: none;
+}
+
+.book-body {
+  position: relative;
+  width: 260px;
+  height: 360px;
+  transform-style: preserve-3d;
+  animation: book-float-spin 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+
+.book-scene:hover .book-body {
+  animation-play-state: paused;
+}
+
+.book-face {
+  position: absolute;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ── Front Cover ── */
+.book-front {
+  width: 260px;
+  height: 360px;
+  top: 0;
+  left: 0;
+  transform: translateZ(26px);
+  background: linear-gradient(145deg, #1a4fa0 0%, #1769e0 40%, #123c7c 100%);
+  border-radius: 2px 8px 8px 2px;
+  box-shadow:
+    inset 4px 0 12px rgba(0, 0, 0, 0.22),
+    inset -1px -1px 3px rgba(255, 255, 255, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+/* Hardcover joint / crease (the hinge groove near spine) */
+.book-front::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 22px;
+  width: 4px;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.12) 35%,
+    rgba(255, 255, 255, 0.22) 65%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+  z-index: 5;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Cover cloth texture & gloss sheen */
+.book-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 75% 25%, rgba(255, 255, 255, 0.2) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 40%, rgba(0, 0, 0, 0.18) 100%);
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* ── Back Cover ── */
+.book-back {
+  width: 260px;
+  height: 360px;
+  top: 0;
+  left: 0;
+  transform: rotateY(180deg) translateZ(26px);
+  background: linear-gradient(145deg, #123c7c 0%, #0f3166 50%, #0c2752 100%);
+  border-radius: 8px 2px 2px 8px;
+  box-shadow:
+    inset -4px 0 12px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.book-back::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 22px;
+  width: 4px;
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.12) 35%,
+    rgba(255, 255, 255, 0.18) 65%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+}
+
+/* ── Spine (Left face) ── */
+.book-spine {
+  width: 52px;
+  height: 360px;
+  top: 0;
+  left: -26px;
+  transform: rotateY(-90deg);
+  background: linear-gradient(
+    to right,
+    #0a2244 0%,
+    #0f3166 20%,
+    #1769e0 50%,
+    #0f3166 80%,
+    #081c38 100%
+  );
+  box-shadow:
+    inset 0 3px 6px rgba(255, 255, 255, 0.2),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Headband at top and bottom of spine */
+.book-spine::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 3px;
+  right: 3px;
+  height: 6px;
+  background: repeating-linear-gradient(
+    to right,
+    #f2e6d0,
+    #f2e6d0 3px,
+    #1769e0 3px,
+    #1769e0 6px
+  );
+  border-radius: 1px;
+}
+
+.book-spine::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 3px;
+  right: 3px;
+  height: 6px;
+  background: repeating-linear-gradient(
+    to right,
+    #f2e6d0,
+    #f2e6d0 3px,
+    #1769e0 3px,
+    #1769e0 6px
+  );
+  border-radius: 1px;
+}
+
+/* ── Page Block: Right Fore-edge ── */
+.book-pages-right {
+  width: 48px;
+  height: 350px;
+  top: 5px;
+  left: 232px;
+  transform: rotateY(90deg);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #fbf9f4 0px,
+      #fbf9f4 2px,
+      #ece4d6 2px,
+      #ece4d6 3px
+    ),
+    linear-gradient(to right, #ece4d6 0%, #fbf9f4 20%, #e2d7c5 100%);
+  box-shadow:
+    inset 0 8px 12px rgba(0, 0, 0, 0.12),
+    inset 0 -8px 12px rgba(0, 0, 0, 0.12),
+    inset 6px 0 10px rgba(0, 0, 0, 0.18);
+}
+
+/* Ribbon marker extending out from pages */
+.book-ribbon {
+  position: absolute;
+  bottom: -24px;
+  left: 20px;
+  width: 11px;
+  height: 38px;
+  background: linear-gradient(135deg, #1769e0 0%, #123c7c 100%);
+  transform: rotateZ(-8deg);
+  border-radius: 0 0 2px 2px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25);
+  clip-path: polygon(0% 0%, 100% 0%, 100% 85%, 50% 100%, 0% 85%);
+  z-index: 10;
+}
+
+/* ── Page Block: Top Edge ── */
+.book-pages-top {
+  width: 252px;
+  height: 48px;
+  top: -22px;
+  left: 0;
+  transform: rotateX(90deg);
+  background:
+    repeating-linear-gradient(
+      to right,
+      #fbf9f4 0px,
+      #fbf9f4 2px,
+      #ece4d6 2px,
+      #ece4d6 3px
+    ),
+    linear-gradient(to bottom, #dacfbd 0%, #f7f3ea 40%, #e0d4c1 100%);
+  box-shadow:
+    inset 10px 0 12px rgba(0, 0, 0, 0.2),
+    inset 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ── Page Block: Bottom Edge ── */
+.book-pages-bottom {
+  width: 252px;
+  height: 48px;
+  bottom: -22px;
+  left: 0;
+  transform: rotateX(-90deg);
+  background:
+    repeating-linear-gradient(
+      to right,
+      #fbf9f4 0px,
+      #fbf9f4 2px,
+      #ece4d6 2px,
+      #ece4d6 3px
+    ),
+    linear-gradient(to top, #dacfbd 0%, #f7f3ea 40%, #e0d4c1 100%);
+  box-shadow:
+    inset 10px 0 12px rgba(0, 0, 0, 0.2),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ── 3D Animation: Stripe Press showcase float & gentle sweep ──
+   Keeps the gorgeous front cover & spine always clearly visible
+   Never collapses into a flat knife-edge profile!
+*/
+@keyframes book-float-spin {
+  0% {
+    transform: rotateX(13deg) rotateY(-28deg) rotateZ(-1deg) translateY(0px);
+  }
+  25% {
+    transform: rotateX(8deg) rotateY(-8deg) rotateZ(1deg) translateY(-22px);
+  }
+  50% {
+    transform: rotateX(13deg) rotateY(22deg) rotateZ(-0.5deg) translateY(0px);
+  }
+  75% {
+    transform: rotateX(16deg) rotateY(0deg) rotateZ(1.5deg) translateY(18px);
+  }
+  100% {
+    transform: rotateX(13deg) rotateY(-28deg) rotateZ(-1deg) translateY(0px);
+  }
+}
+
+@keyframes book-shadow-pulse {
+  0% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.85;
+  }
+  25% {
+    transform: translateX(-50%) scale(0.85);
+    opacity: 0.55;
+
+.pfstage2{display:grid;place-items:center;min-height:480px}
+.book-body .bkin{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:24px;color:#fff;box-sizing:border-box}
+.bkpl{padding-left:32px!important}.bkpr{padding-right:32px!important}
+.bkframe{position:absolute;inset:12px;border:1px solid rgba(255,255,255,.15);border-radius:4px;pointer-events:none}.bkfl{left:28px}.bkfr{right:28px;border-color:rgba(253,230,138,.2)}
+.bkhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(253,230,138,.2);padding-bottom:12px}
+.bkt1{font-size:10px;letter-spacing:.25em;color:rgba(255,255,255,.9)}.bkt2{font-size:10px;color:rgba(255,255,255,.6)}
+.bkmid{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 0}
+.bkemb{width:80px;height:80px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:linear-gradient(rgba(247,200,66,.2),transparent);padding:12px;box-sizing:border-box;margin-bottom:14px;box-shadow:inset 0 2px 6px rgba(0,0,0,.2)}
+.bkemb svg{width:100%;height:100%}
+.book-body .bkh{font-size:26px!important;margin:0;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.4);letter-spacing:-.01em}
+.bks1{margin:4px 0 0;font-size:13px;color:#FEF3C7}.bkdiv{width:48px;height:1px;background:rgba(253,230,138,.4);margin:12px 0}
+.bks2{margin:0;max-width:170px;font-size:11px;line-height:1.6;color:rgba(254,243,199,.8)}
+.bkfoot{display:flex;justify-content:space-between;border-top:1px solid rgba(253,230,138,.2);padding-top:10px;font-size:9px;letter-spacing:.1em;color:rgba(253,230,138,.7)}
+.bkab{text-align:center;font-size:10px;letter-spacing:.2em;color:rgba(253,230,138,.7)}
+.bkbt{text-align:center;font-size:10.5px;line-height:1.7;color:rgba(254,243,199,.85)}.bkbt p{margin:0 0 8px}
+.bkbar{display:flex;flex-direction:column;align-items:center;gap:6px}.bkbar div{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:28px;width:112px;background:rgba(255,255,255,.9);padding:4px;box-sizing:border-box;border-radius:2px}
+.bkbar div span{width:2px;background:#0f172a}.bkbar>span{font-family:monospace;font-size:7px;letter-spacing:.2em;color:rgba(253,230,138,.6)}
+.bksp{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:24px 0;box-sizing:border-box;color:rgba(253,230,138,.8);font-size:9px}
+.bkvt{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:.22em;color:#FEF3C7;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#app .pfstage2 .book-body{animation:book-float-spin 10s cubic-bezier(.45,.05,.55,.95) infinite!important}
+#app .pfstage2 .book-shadow{animation:book-shadow-pulse 10s cubic-bezier(.45,.05,.55,.95) infinite!important}
+#app .pfstage2 .book-scene:hover .book-body{animation-play-state:paused!important}

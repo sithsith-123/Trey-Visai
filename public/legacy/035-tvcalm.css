@@ -1,0 +1,16 @@
+
+/* Animation glitch fixes: no layout-shifting hover moves, page fade only on real page change */
+#app .chk:hover{transform:none!important}
+#app .chk:active{transform:scale(.99)!important}
+.btn:hover,.btn2:hover{transform:none!important}
+.btn:active,.btn2:active,.chip:active,.opt:active{transform:scale(.97)!important}
+.stat:hover{transform:none!important;box-shadow:none}
+.tvcard,.tvf{will-change:transform;backface-visibility:hidden}
+.tvcard:hover,.tvf:hover{transform:translateY(-3px)!important}
+.tvcard:active,.tvf:active{transform:translateY(0) scale(.99)!important}
+#app .nv{overflow:visible!important}
+#app .tvripple{animation-duration:.45s}
+#app>*{animation:none!important}
+#app.anim>*:not(nav){animation:tvin .35s cubic-bezier(.2,.8,.2,1) both!important}
+#app:not(.anim) .tvf,#app:not(.anim) .tvhero{animation:none!important}
+.chk,.btn,.btn2,.tvcard{-webkit-tap-highlight-color:transparent}

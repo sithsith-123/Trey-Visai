@@ -1,0 +1,1 @@
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#app .chk');if(!c)return;var p=c.parentNode;p&&p.querySelectorAll('.chk').forEach(function(x){x.classList.remove('tvpicked')});c.classList.add('tvpicked');var cb=c.querySelector('.cb');if(cb){cb.classList.add('on');cb.textContent='\u2713'}},true);
